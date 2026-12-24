@@ -46,7 +46,7 @@ Each room uses two WebSocket channels, so heavy document traffic never slows dow
 
 ## Run it locally
 
-You need Node.js 20.19 or newer and Python 3.10 or newer. Start each part in its own terminal.
+You need Node.js 18 or newer and Python 3.10 or newer. Start each part in its own terminal.
 
 **1. API, on port 8100**
 

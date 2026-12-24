@@ -1,0 +1,49 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+  servers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Socket server starts and answers its health check
+        working-directory: backend-socket
+        run: |
+          npm ci
+          PORT=4100 node server.js &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:4100/health
+      - name: API starts and answers its health check
+        working-directory: backend
+        run: |
+          pip install -r requirements.txt
+          python -m uvicorn main:app --port 8100 &
+          curl --retry 10 --retry-connrefused --retry-delay 1 -fsS http://localhost:8100/health

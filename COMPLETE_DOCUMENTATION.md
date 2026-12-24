@@ -360,16 +360,14 @@ This system automatically rotates between multiple Gemini API keys to prevent ex
 
 ## Configuration
 
-### Working API Keys (3 Total)
-1. AIzaSyBTNGhZSknGm-8Ha3bhjRvIFg-JweE3JnU
-2. AIzaSyBGqYz9Ex_AFvNZu2vUiIytXw_3pCWYfdg
-3. AIzaSyD4pYr1QZUsOTeansS5nWEF0bP6F-WvoG8
+### API Keys
+Never commit real keys. Keep them in a local `.env` file, which git ignores.
 
 ### Environment Variables
 Add your API keys to `.env` file (comma-separated):
 
 ```env
-VITE_GEMINI_API_KEYS=AIzaSyBTNGhZSknGm-8Ha3bhjRvIFg-JweE3JnU,AIzaSyBGqYz9Ex_AFvNZu2vUiIytXw_3pCWYfdg,AIzaSyD4pYr1QZUsOTeansS5nWEF0bP6F-WvoG8
+VITE_GEMINI_API_KEYS=your_first_key,your_second_key
 ```
 
 ## How It Works

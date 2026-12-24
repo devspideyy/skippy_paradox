@@ -1,4 +1,4 @@
-<h1 align="center">Skiffy</h1>
+<h1 align="center"><img src="docs/images/banner.svg" width="100%" alt="Skiffy"></h1>
 
 <p align="center"><b>Code together in the browser: share a six-character room code and start editing.</b></p>
 
